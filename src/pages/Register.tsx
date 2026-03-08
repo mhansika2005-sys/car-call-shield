@@ -34,7 +34,7 @@ const Register = () => {
   const onSubmit = async (values: FormValues) => {
     const { data, error } = await supabase
       .from("vehicles")
-      .insert(values)
+      .insert([values])
       .select("id")
       .single();
 
