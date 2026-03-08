@@ -58,7 +58,24 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      vehicles_public: {
+        Row: {
+          created_at: string | null
+          id: string | null
+          vehicle_number: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string | null
+          vehicle_number?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          id?: string | null
+          vehicle_number?: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       has_role: {
