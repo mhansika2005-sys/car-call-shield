@@ -12,7 +12,8 @@ const QRCodeDisplay = ({ vehicleId }: Props) => {
   const [url, setUrl] = useState("");
 
   useEffect(() => {
-    const vehicleUrl = `${window.location.origin}/vehicle/${vehicleId}`;
+    const baseUrl = import.meta.env.VITE_QR_BASE_URL || window.location.origin;
+    const vehicleUrl = `${baseUrl}/vehicle/${vehicleId}`;
     setUrl(vehicleUrl);
 
     if (canvasRef.current) {
