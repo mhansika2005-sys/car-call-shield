@@ -32,9 +32,14 @@ const Register = () => {
   });
 
   const onSubmit = async (values: FormValues) => {
+    const insertData = {
+      owner_name: values.owner_name,
+      vehicle_number: values.vehicle_number,
+      phone_number: values.phone_number,
+    };
     const { data, error } = await supabase
       .from("vehicles")
-      .insert([values])
+      .insert([insertData])
       .select("id")
       .single();
 
