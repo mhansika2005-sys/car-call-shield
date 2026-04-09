@@ -17,7 +17,7 @@ const Vehicle = () => {
     const fetchVehicle = async () => {
       if (!vehicleId) return;
       const { data, error } = await supabase
-        .from("vehicles")
+        .from("vehicles_public")
         .select("id, vehicle_number")
         .eq("id", vehicleId)
         .single();
